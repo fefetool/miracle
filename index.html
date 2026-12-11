@@ -37,6 +37,8 @@ button.logo{background:none;border:0;padding:0;text-align:left}
 .ico svg{width:46px;height:46px;stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ico:active{opacity:.4;transform:scale(.9)}
 .oval{width:92px;height:150px;border:3px solid var(--ink);border-radius:48% 52% 50% 50% / 38% 40% 60% 62%;background:none;font-size:28px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.next{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:8px;padding:10px 20px;border:3px solid var(--ink);border-radius:999px;background:var(--bg,#fff);color:var(--ink);font:700 18px inherit;cursor:pointer}
+.next[hidden]{display:none}.next svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
 .oval:active{transform:scale(.95)}
 /* result card = full screen */
 .fade{position:absolute;left:0;right:0;bottom:0;height:calc(15% + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(255,255,255,0),var(--bg) 78%);pointer-events:none;z-index:2}
@@ -118,6 +120,7 @@ button.logo{background:none;border:0;padding:0;text-align:left}
   <button class="lang" aria-label="language">EN</button><button class="dot" id="theme2" aria-label="template"></button>
   <button class="storybtn rs" aria-label="story"></button>
   <div class="bottom">
+    <button class="next" id="b-next" hidden aria-label="send card"><svg viewBox="0 0 48 48"><path d="M7 24L41 8L31 41L23 29Z"/><path d="M23 29L41 8"/></svg><span>miracle.</span></button>
     <button class="ico" id="b-share" aria-label="share"><svg viewBox="0 0 48 48"><path d="M7 24L41 8L31 41L23 29Z"/><path d="M23 29L41 8"/></svg></button>
     <button class="ico" id="b-save" aria-label="save"><svg viewBox="0 0 48 48"><path d="M24 7C25 17 23 24 24 31"/><path d="M15 23L24 32L33 22"/><path d="M9 33C9 41 12 42 24 42C36 42 39 41 39 33"/></svg></button>
     <button class="oval again" id="again" aria-label="again">again</button>
@@ -646,14 +649,17 @@ const desktop=()=>!matchMedia('(pointer:coarse)').matches;
 async function saveImg(){if(desktop()){const a=document.createElement('a');a.href=URL.createObjectURL(await blob_());a.download='my-miracle.png';a.click()}else await showImg()}
 async function doShare(){
   const f=await fileOf();
-  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:shText});return}
-    if(navigator.share){await navigator.share({text:shText});return}}catch(e){if(e&&e.name==='AbortError')return}
-  await saveImg();
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:shareText()});return true}
+    if(navigator.share){await navigator.share({text:shareText()});return true}}catch(e){if(e&&e.name==='AbortError')return false}
+  await saveImg();return false;
 }
 $('imgv').querySelector('.x').onclick=()=>{$('imgv').hidden=true};
 const shareText=()=>lastPoem;
 const linkText=()=>lastPoem+'\n'+pageUrl();
-$('b-share').onclick=()=>{location.href='https://line.me/R/msg/text/?'+encodeURIComponent(pageUrl())};
+const lineCard=()=>{location.href='https://line.me/R/msg/text/?'+encodeURIComponent(pageUrl())};
+let nxT;function showNext(){const n=$('b-next');n.hidden=false;clearTimeout(nxT);nxT=setTimeout(()=>{n.hidden=true},25000)}
+$('b-share').onclick=async()=>{const ok=await doShare();if(ok)showNext()};
+$('b-next').onclick=()=>{$('b-next').hidden=true;lineCard()};
 $('b-save').onclick=()=>saveImg();
 $('b-copy').onclick=async()=>{const b=$('b-copy'),o=b.innerHTML;try{await navigator.clipboard.writeText(linkText())}catch(e){}
   b.innerHTML='<svg viewBox="0 0 48 48"><path d="M9 26L20 37L40 12"/></svg>';setTimeout(()=>{b.innerHTML=o},1300)};
