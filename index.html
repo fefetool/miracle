@@ -656,7 +656,7 @@ const shareText=()=>lastPoem;
 const linkText=()=>lastPoem+'\n'+pageUrl();
 $('b-share').onclick=()=>{shText=shareText();doShare()};
 $('b-save').onclick=()=>saveImg();
-$('b-line').onclick=()=>{shText=shareText();doShare()};
+$('b-line').onclick=()=>{location.href='https://line.me/R/msg/text/?'+encodeURIComponent(pageUrl())};
 $('b-copy').onclick=async()=>{const b=$('b-copy'),o=b.innerHTML;try{await navigator.clipboard.writeText(linkText())}catch(e){}
   b.innerHTML='<svg viewBox="0 0 48 48"><path d="M9 26L20 37L40 12"/></svg>';setTimeout(()=>{b.innerHTML=o},1300)};
 $('again').onclick=()=>{strokes=[];window._img=null;window._poems=null;window._redraw=false;window._design={};lastPoem='';$('result').hidden=true;$('draw').hidden=false;pad.style.display='block';applyTheme();fit()};
