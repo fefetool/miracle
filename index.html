@@ -121,7 +121,6 @@ button.logo{background:none;border:0;padding:0;text-align:left}
     <button class="ico" id="b-share" aria-label="share"><svg viewBox="0 0 48 48"><path d="M7 24L41 8L31 41L23 29Z"/><path d="M23 29L41 8"/></svg></button>
     <button class="ico" id="b-save" aria-label="save"><svg viewBox="0 0 48 48"><path d="M24 7C25 17 23 24 24 31"/><path d="M15 23L24 32L33 22"/><path d="M9 33C9 41 12 42 24 42C36 42 39 41 39 33"/></svg></button>
     <button class="oval again" id="again" aria-label="again">again</button>
-    <button class="ico" id="b-line" aria-label="LINE"><svg viewBox="0 0 48 48"><path d="M24 8C13 8 6 15 6 23C6 30 12 35 19 36L19 42L26 36C36 35 42 29 42 23C42 15 35 8 24 8Z"/><path d="M16 22L32 22"/></svg></button>
     <button class="ico" id="b-copy" aria-label="copy link"><svg viewBox="0 0 48 48"><path d="M17 17L38 17L38 41L17 41Z"/><path d="M12 33L10 33L10 8L31 8L31 11"/></svg></button>
   </div>
 </section>
@@ -652,11 +651,10 @@ async function doShare(){
   await saveImg();
 }
 $('imgv').querySelector('.x').onclick=()=>{$('imgv').hidden=true};
-const shareText=()=>lastPoem+'\n'+pageUrl();
+const shareText=()=>lastPoem;
 const linkText=()=>lastPoem+'\n'+pageUrl();
-$('b-share').onclick=()=>{shText=shareText();doShare()};
+$('b-share').onclick=()=>{location.href='https://line.me/R/msg/text/?'+encodeURIComponent(pageUrl())};
 $('b-save').onclick=()=>saveImg();
-$('b-line').onclick=()=>{shText=shareText();doShare()};
 $('b-copy').onclick=async()=>{const b=$('b-copy'),o=b.innerHTML;try{await navigator.clipboard.writeText(linkText())}catch(e){}
   b.innerHTML='<svg viewBox="0 0 48 48"><path d="M9 26L20 37L40 12"/></svg>';setTimeout(()=>{b.innerHTML=o},1300)};
 $('again').onclick=()=>{strokes=[];window._img=null;window._poems=null;window._redraw=false;window._design={};lastPoem='';$('result').hidden=true;$('draw').hidden=false;pad.style.display='block';applyTheme();fit()};
@@ -685,7 +683,7 @@ const TOUR={
  lang:['Pick your language here','在這裡選擇語言','ここで言語を選べます'],
  story:['Tap here to read why I made miracle','點這裡，看我為什麼做了 miracle','ここをタップして、miracleを作った理由を読めます'],
  go:['Done? Press here and a little miracle appears','畫好了嗎？按這裡，奇蹟就會出現','描けたら、ここを押すと小さな奇跡が現れます'],
- bar:['Share, save, send on LINE, or copy the link','分享、存圖、傳 LINE、複製連結','シェア・保存・LINE・リンクコピー'],
+ bar:['Send the card, save, or copy the link','傳送卡片、存圖、複製連結','カード送信・保存・リンクコピー'],
  dot:['Tap the dot to change the text design','點這個圓點，換一種文字設計','丸をタップすると文字のデザインが変わります'],
  new:['Draw a new one here','在這裡畫新的一幅','ここで新しく描けます'],
  next:['Next','下一步','次へ'],ok:['Got it','知道了','わかった']};
