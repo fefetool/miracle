@@ -635,22 +635,29 @@ function compose(img,poem){
 // ===== Save / Share (the screen-size card itself) =====
 const blob_=()=>new Promise(r=>$('out').toBlob(r,'image/png'));
 const pageUrl=()=>location.origin+location.pathname+'?openExternalBrowser=1';
-const fileOf=async()=>new File([await blob_()],'my-miracle.png',{type:'image/png'});
+const CAP='miracle. \u2014 Draw how you feel. Let hope finish the picture.';
+async function capBlob(){const o=$('out'),c=document.createElement('canvas');c.width=o.width;c.height=o.height;const x=c.getContext('2d');x.drawImage(o,0,0);
+  const fs=Math.round(o.width*.03);x.font=fs+'px "Gochi Hand",cursive';x.textAlign='center';x.textBaseline='alphabetic';
+  const y=o.height-Math.round(fs*.9),ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#333';
+  x.shadowColor='rgba(255,255,255,.85)';x.shadowBlur=fs*.5;x.fillStyle=ink;x.globalAlpha=.8;x.fillText(CAP,o.width/2,y);
+  return new Promise(r=>c.toBlob(r,'image/png'))}
+const fileOf=async()=>new File([await capBlob()],'my-miracle.png',{type:'image/png'});
 async function showImg(){$('imgv').querySelector('img').src=URL.createObjectURL(await blob_());$('imgv').hidden=false}
 const desktop=()=>!matchMedia('(pointer:coarse)').matches;
 async function saveImg(){if(desktop()){const a=document.createElement('a');a.href=URL.createObjectURL(await blob_());a.download='my-miracle.png';a.click()}else await showImg()}
 async function doShare(){
   const f=await fileOf();
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:shText});return}
-    if(navigator.share){await navigator.share({text:shText,url:pageUrl()});return}}catch(e){if(e&&e.name==='AbortError')return}
+    if(navigator.share){await navigator.share({text:shText});return}}catch(e){if(e&&e.name==='AbortError')return}
   await saveImg();
 }
 $('imgv').querySelector('.x').onclick=()=>{$('imgv').hidden=true};
-const shareText=()=>lastPoem+'\n'+pageUrl();
+const shareText=()=>lastPoem;
+const linkText=()=>lastPoem+'\n'+pageUrl();
 $('b-share').onclick=()=>{shText=shareText();doShare()};
 $('b-save').onclick=()=>saveImg();
-$('b-line').onclick=()=>{location.href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText())};
-$('b-copy').onclick=async()=>{const b=$('b-copy'),o=b.innerHTML;try{await navigator.clipboard.writeText(shareText())}catch(e){}
+$('b-line').onclick=()=>{shText=shareText();doShare()};
+$('b-copy').onclick=async()=>{const b=$('b-copy'),o=b.innerHTML;try{await navigator.clipboard.writeText(linkText())}catch(e){}
   b.innerHTML='<svg viewBox="0 0 48 48"><path d="M9 26L20 37L40 12"/></svg>';setTimeout(()=>{b.innerHTML=o},1300)};
 $('again').onclick=()=>{strokes=[];window._img=null;window._poems=null;window._redraw=false;window._design={};lastPoem='';$('result').hidden=true;$('draw').hidden=false;pad.style.display='block';applyTheme();fit()};
 
