@@ -25,12 +25,12 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .screen[hidden]{display:none}
 .screen>*{pointer-events:auto}
 .logo{position:absolute;top:calc(14px + env(safe-area-inset-top));left:20px;font-size:34px;font-weight:700}
-.oval.again{width:56px;height:76px;border-width:3px;font-size:19px;padding:0;flex:none}
+.oval.again{width:64px;height:88px;border-width:3px;padding:0;flex:none}.oval.again{position:relative;overflow:visible}.oval.again circle{fill:var(--ink)}.oval.again .sp{position:absolute;left:50%;top:-26px;width:44px;height:28px;transform:translateX(-50%);stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.oval.again .sp path[fill]{stroke-width:2.6}.oval.again svg{width:60px;height:60px;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .newb{position:absolute;top:calc(8px + env(safe-area-inset-top));right:108px;width:44px;height:44px;background:none;border:0;padding:0;display:flex;align-items:center;justify-content:center;z-index:3}
 .newb svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:3.4;stroke-linecap:round}
 .storybtn{z-index:3}.storybtn.rs{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;width:150px;height:56px;background:none;border:0;padding:0}
 button.logo{background:none;border:0;padding:0;text-align:left}
-.lang{position:absolute;top:calc(8px + env(safe-area-inset-top));right:52px;width:40px;height:52px;padding:0;border:3px solid var(--ink);border-radius:48% 52% 50% 50% / 38% 40% 60% 62%;background:none;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;line-height:1;z-index:3;color:var(--ink)}
+.lang{position:absolute;top:calc(8px + env(safe-area-inset-top));left:176px;width:40px;height:52px;padding:0;border:3px solid var(--ink);border-radius:48% 52% 50% 50% / 38% 40% 60% 62%;background:none;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;line-height:1;z-index:3;color:var(--ink)}
 .dot{position:absolute;top:calc(22px + env(safe-area-inset-top));right:20px;width:20px;height:20px;border-radius:50%;background:var(--ink);border:0;padding:0;z-index:3}
 .bottom{z-index:3;position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-around;padding:0 14px}
 .ico{background:none;border:0;padding:8px;cursor:pointer;line-height:0}
@@ -117,14 +117,13 @@ button.logo{background:none;border:0;padding:0;text-align:left}
 
 <section id="result" class="screen" hidden>
   <canvas id="out"></canvas><div class="fade"></div>
-  <button class="lang" aria-label="language">EN</button><button class="dot" id="theme2" aria-label="template"></button>
+  <button class="lang" aria-label="language">EN</button>
   <button class="storybtn rs" aria-label="story"></button>
   <div class="bottom">
     <button class="next" id="b-next" hidden aria-label="send card"><svg viewBox="0 0 48 48"><path d="M7 24L41 8L31 41L23 29Z"/><path d="M23 29L41 8"/></svg><span>miracle.</span></button>
     <button class="ico" id="b-share" aria-label="share"><svg viewBox="0 0 48 48"><path d="M7 24L41 8L31 41L23 29Z"/><path d="M23 29L41 8"/></svg></button>
-    <button class="ico" id="b-save" aria-label="save"><svg viewBox="0 0 48 48"><path d="M24 7C25 17 23 24 24 31"/><path d="M15 23L24 32L33 22"/><path d="M9 33C9 41 12 42 24 42C36 42 39 41 39 33"/></svg></button>
-    <button class="oval again" id="again" aria-label="again">again</button>
-    <button class="ico" id="b-copy" aria-label="copy link"><svg viewBox="0 0 48 48"><path d="M17 17L38 17L38 41L17 41Z"/><path d="M12 33L10 33L10 8L31 8L31 11"/></svg></button>
+    <button class="oval again" id="again" aria-label="again"><svg viewBox="0 0 48 48"><circle cx="16.5" cy="23" r="3.6" stroke="none"/><circle cx="31.5" cy="23" r="3.6" stroke="none"/><ellipse cx="10.5" cy="30" rx="4.2" ry="2.8" fill="#ff9fb5" stroke="none"/><ellipse cx="37.5" cy="30" rx="4.2" ry="2.8" fill="#ff9fb5" stroke="none"/><path d="M19.5 29.5Q24 35.5 28.5 29.5" stroke-width="3.2"/></svg><svg class="sp" viewBox="0 0 48 30"><path d="M24 29L24 17"/><path d="M24 17C19 8 10 10 10 10C11 18 19 20 24 17Z" fill="#8fd6a8"/><path d="M24 17C29 8 38 10 38 10C37 18 29 20 24 17Z" fill="#8fd6a8"/></svg></button>
+    <button class="ico" id="theme2" aria-label="change text design"><svg viewBox="0 0 48 48"><path d="M10 22C12 13 22 8 31 12"/><path d="M26 6L32 12L25 17"/><path d="M38 26C36 35 26 40 17 36"/><path d="M22 42L16 36L23 31"/></svg></button>
   </div>
 </section>
 
@@ -293,7 +292,26 @@ function animCream(c,t){
   c.fillStyle='#e8445a';c.beginPath();c.arc(cx+6,ty-th_-8+m*3,9,0,6.3);c.fill();bs(c,INK_,3);c.stroke();wob(c,[[cx+6,ty-th_-16+m*3],[cx+14,ty-th_-30+m*3]],'#4aa87a',3);
   c.restore();
 }
-const ANIMS=[animEgg,animJuggle,animBike,animCream];
+function spk(c,x,y,r,col,al){c.save();c.globalAlpha=al;c.fillStyle=col;c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r);c.fill();c.restore()}
+function animWand(c,t){
+  const cx=150,cy=150,PW=[['#ffd166',132,12,.45],['#f4a6bd',104,9,-.65],['#9ec9ee',76,6,.85]];
+  const g=c.createRadialGradient(cx,cy,8,cx,cy,140);g.addColorStop(0,'rgba(255,236,170,.6)');g.addColorStop(1,'rgba(255,236,170,0)');c.fillStyle=g;c.fillRect(0,0,300,300);
+  PW.forEach(([col,R,n,sp],ri)=>{
+    c.save();c.globalAlpha=.3;c.strokeStyle=col;c.lineWidth=2;c.setLineDash([2,9]);c.lineCap='round';c.beginPath();c.arc(cx,cy,R,0,6.3);c.stroke();c.restore();
+    for(let i=0;i<n;i++){const a=t*sp+i*6.283/n,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R,tw=.5+.5*Math.sin(t*4+i*1.7+ri*2);spk(c,x,y,4+7*tw,col,.35+.65*tw)}
+  });
+  const ang=-.78+Math.sin(t*2.2)*.12;
+  c.save();c.translate(cx,cy+8);c.rotate(ang);c.lineCap='round';
+  c.strokeStyle=INK_;c.lineWidth=17;c.beginPath();c.moveTo(-66,0);c.lineTo(38,0);c.stroke();
+  c.strokeStyle='#8fb4e8';c.lineWidth=11;c.beginPath();c.moveTo(-66,0);c.lineTo(38,0);c.stroke();
+  c.strokeStyle='#fffdf5';c.lineWidth=11;c.beginPath();c.moveTo(-66,0);c.lineTo(-52,0);c.stroke();
+  c.strokeStyle='#ffe9a8';c.lineWidth=11;c.beginPath();c.moveTo(26,0);c.lineTo(38,0);c.stroke();
+  const sz=24+3*Math.sin(t*5);c.save();c.translate(54,0);c.rotate(t*.8);star(c,0,0,sz,INK_,4,'#ffd166');c.restore();
+  c.restore();
+  const tx=cx+Math.cos(ang)*54-Math.sin(ang)*(-8)*0,ty=cy+8+Math.sin(ang)*54;
+  for(let i=0;i<5;i++){const p=((t*.9+i/5)%1),a=i*1.9+1,d=14+p*46;spk(c,tx+Math.cos(a)*d,ty+Math.sin(a)*d,3+5*(1-p),['#ffd166','#f4a6bd','#9ec9ee'][i%3],1-p)}
+}
+const ANIMS=[animWand];
 let busyRAF=0,busyLast=-1;
 function startBusy(){
   let k;do{k=Math.floor(Math.random()*ANIMS.length)}while(k===busyLast&&ANIMS.length>1);busyLast=k;
@@ -621,7 +639,7 @@ function fullCard(c,img,L){
     const step=Math.round(sz*1.32);return{pcs,sz,step,ex:Math.max(0,pcs.length-3)*step}};
   const rows=(bd,xx,yy,col,a,mw)=>bd.pcs.forEach((p,k)=>row(p,xx,yy+k*bd.step,bd.sz,bw,col,a,mw));
   c.save();c.shadowColor=glow;c.shadowBlur=26;
-  const LIM=H*.855;/* nothing below this line: the nav icons live under it */
+  const LIM=H*.795;/* nothing below this line: the nav icons live under it */
   if(lay==='stack'){const bd=BODY(76,M,54,6),y=LIM-285-bd.ex;row(L[0],x,y,150,hw,ink,al);rows(bd,x,y+105,ink,al)}
   else if(lay==='poster'){const bd=BODY(74,M,52,6),y=LIM-292-bd.ex;try{c.letterSpacing='9px'}catch(e){}row(L[0].toUpperCase(),x,y,92,hw,ink,al);try{c.letterSpacing='0px'}catch(e){}
     const x1=al==='left'?90:al==='right'?W-390:W*.32,x2=al==='left'?390:al==='right'?W-90:W*.68;
@@ -657,6 +675,7 @@ function compose(img,poem){
   const top=H*.105,bot=H*.875,avail=bot-top,s=Math.min(W*.78,avail-620),y0=top+(avail-(s+600))/2;
   const g={s,x0:(W-s)/2,y0,ty:y0+s+120};
   _s=tpl*977+13;
+  const fd=document.querySelector('#result .fade');if(fd)fd.style.display=(img&&window._redraw)?'none':'';
   if(img&&window._redraw){document.documentElement.style.setProperty('--ink',fullCard(o.getContext('2d'),img,L));return}
   TPLS[tpl](o.getContext('2d'),img,L,g);
   document.documentElement.style.setProperty('--ink',INKS[tpl]);
@@ -688,9 +707,6 @@ const lineCard=()=>{location.href='https://line.me/R/msg/text/?'+encodeURICompon
 let nxT;function showNext(){const n=$('b-next');n.hidden=false;clearTimeout(nxT);nxT=setTimeout(()=>{n.hidden=true},25000)}
 $('b-share').onclick=async()=>{const ok=await doShare();if(ok)showNext()};
 $('b-next').onclick=()=>{$('b-next').hidden=true;lineCard()};
-$('b-save').onclick=()=>saveImg();
-$('b-copy').onclick=async()=>{const b=$('b-copy'),o=b.innerHTML;try{await navigator.clipboard.writeText(linkText())}catch(e){}
-  b.innerHTML='<svg viewBox="0 0 48 48"><path d="M9 26L20 37L40 12"/></svg>';setTimeout(()=>{b.innerHTML=o},1300)};
 $('again').onclick=()=>{strokes=[];window._img=null;window._poems=null;window._redraw=false;window._design={};lastPoem='';$('result').hidden=true;$('draw').hidden=false;pad.style.display='block';applyTheme();fit()};
 
 
@@ -718,7 +734,7 @@ const TOUR={
  story:['Tap here to read why I made miracle','點這裡，看我為什麼做了 miracle','ここをタップして、miracleを作った理由を読めます'],
  go:['Done? Press here and a little miracle appears','畫好了嗎？按這裡，奇蹟就會出現','描けたら、ここを押すと小さな奇跡が現れます'],
  bar:['Send the card, save, or copy the link','傳送卡片、存圖、複製連結','カード送信・保存・リンクコピー'],
- dot:['Tap the dot to change the text design','點這個圓點，換一種文字設計','丸をタップすると文字のデザインが変わります'],
+ dot:['Tap here to change the text design','點這裡，換一種文字設計','タップすると文字のデザインが変わります'],
  new:['Draw a new one here','在這裡畫新的一幅','ここで新しく描けます'],
  next:['Next','下一步','次へ'],ok:['Got it','知道了','わかった']};
 const TFONT=["'Gochi Hand'","'Yuji Boku','LXGW WenKai TC'","'Klee One'"];
