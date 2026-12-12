@@ -127,7 +127,7 @@ button.logo{background:none;border:0;padding:0;text-align:left}
   </div>
 </section>
 
-<div id="busy" hidden><canvas id="bz" width="600" height="600"></canvas><div id="bt">dreaming...</div></div>
+<div id="busy" hidden><canvas id="bz" width="600" height="600"></canvas><div id="bt">casting a little magic...</div></div>
 <div id="story" hidden><div class="card"><svg class="hr" viewBox="0 0 48 44"><path d="M24 40C8 28 3 17 10 9C16 3 23 7 24 13C25 7 32 3 38 9C45 17 40 28 24 40Z"/></svg><button class="x" aria-label="close"><svg viewBox="0 0 16 16"><path d="M3 3L13 13M13 3L3 13"/></svg></button><div class="in"></div></div></div>
 <div id="imgv" hidden><button class="x" aria-label="close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button><img alt=""></div>
 
@@ -139,7 +139,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const FUNCTION_NAME = 'miracle';
 
 let lang='en';try{lang=localStorage.getItem('mr_lang')||'en'}catch(e){}
-const LANGS=['en','zh','ja'],LBL={en:'EN',zh:'中',ja:'日'},BUSY={en:'dreaming...',zh:'靜靜醞釀中…',ja:'夢を描いています…'},ERR={en:'please try again',zh:'請再試一次',ja:'もう一度お試しください'};
+const LANGS=['en','zh','ja'],LBL={en:'EN',zh:'中',ja:'日'},BUSY={en:'casting a little magic...',zh:'魔法正在發生…',ja:'魔法をかけています…'},ERR={en:'please try again',zh:'請再試一次',ja:'もう一度お試しください'};
 const LANGF={zh:['Noto Sans TC',[700,500]],ja:['Klee One',[600,400]]};
 const loadF=(f,t)=>Promise.all([700,600,500,400].map(w=>document.fonts.load(`${w} 80px "${f}"`,t||'')));
 const okPoem=p=>typeof p==='string'&&p.split('\n').filter(x=>x.trim()).length>=4;
@@ -293,6 +293,7 @@ function animCream(c,t){
   c.restore();
 }
 function spk(c,x,y,r,col,al){c.save();c.globalAlpha=al;c.fillStyle=col;c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r);c.fill();c.restore()}
+function cstar(c,x,y,r,col,w,fill){c.beginPath();for(let i=0;i<10;i++){const a=-1.5708+i*.6283,rr=i%2?r*.5:r;i?c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr):c.moveTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fillStyle=fill;c.fill();c.strokeStyle=col;c.lineWidth=w;c.lineJoin='round';c.stroke()}
 function animWand(c,t){
   const cx=150,cy=150,PW=[['#ffd166',132,12,.45],['#f4a6bd',104,9,-.65],['#9ec9ee',76,6,.85]];
   const g=c.createRadialGradient(cx,cy,8,cx,cy,140);g.addColorStop(0,'rgba(255,236,170,.6)');g.addColorStop(1,'rgba(255,236,170,0)');c.fillStyle=g;c.fillRect(0,0,300,300);
@@ -306,7 +307,7 @@ function animWand(c,t){
   c.strokeStyle='#8fb4e8';c.lineWidth=11;c.beginPath();c.moveTo(-66,0);c.lineTo(38,0);c.stroke();
   c.strokeStyle='#fffdf5';c.lineWidth=11;c.beginPath();c.moveTo(-66,0);c.lineTo(-52,0);c.stroke();
   c.strokeStyle='#ffe9a8';c.lineWidth=11;c.beginPath();c.moveTo(26,0);c.lineTo(38,0);c.stroke();
-  const sz=24+3*Math.sin(t*5);c.save();c.translate(54,0);c.rotate(t*.8);star(c,0,0,sz,INK_,4,'#ffd166');c.restore();
+  const sz=24+3*Math.sin(t*5);c.save();c.translate(54,0);c.rotate(t*.8);cstar(c,0,0,sz,INK_,4,'#ffd166');c.restore();
   c.restore();
   const tx=cx+Math.cos(ang)*54-Math.sin(ang)*(-8)*0,ty=cy+8+Math.sin(ang)*54;
   for(let i=0;i<5;i++){const p=((t*.9+i/5)%1),a=i*1.9+1,d=14+p*46;spk(c,tx+Math.cos(a)*d,ty+Math.sin(a)*d,3+5*(1-p),['#ffd166','#f4a6bd','#9ec9ee'][i%3],1-p)}
