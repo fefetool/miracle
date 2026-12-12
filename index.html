@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon2-180.png"><meta property="og:title" content="miracle."><meta property="og:description" content="Draw how you feel. Get a picture and a poem made for you."><meta property="og:type" content="website"><meta property="og:url" content="https://miracle-mx1.pages.dev/"><meta property="og:image" content="https://miracle-mx1.pages.dev/og.png?v=2"><meta property="og:image:width" content="630"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://miracle-mx1.pages.dev/og.png?v=2"><meta name="description" content="Draw how you feel. Get a picture and a poem made for you."><link rel="icon" href="icon2-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Gochi+Hand&family=Yuji+Boku&family=Noto+Sans+TC:wght@500;700&family=Dancing+Script:wght@500;700&family=Shadows+Into+Light&family=Gloria+Hallelujah&family=Amatic+SC:wght@400;700&family=Indie+Flower&family=Kalam:wght@400;700&family=Pacifico&family=Satisfy&family=LXGW+WenKai+TC:wght@400;700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#222222}
+:root{--bg:#154c3c;--ink:#e8f5ec}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Gochi Hand','Yuji Boku','LXGW WenKai TC',cursive;color:var(--ink)}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;height:var(--vh,100dvh)}
 #phone{position:relative;width:100%;height:100vh;height:100dvh;height:var(--vh,100dvh);overflow:hidden;background:var(--bg);transition:background .3s}
@@ -31,7 +31,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .storybtn{z-index:3}.storybtn.rs{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;width:150px;height:56px;background:none;border:0;padding:0}
 button.logo{background:none;border:0;padding:0;text-align:left}
 .lang{position:absolute;top:calc(8px + env(safe-area-inset-top));left:176px;width:40px;height:52px;padding:0;border:3px solid var(--ink);border-radius:48% 52% 50% 50% / 38% 40% 60% 62%;background:none;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;line-height:1;z-index:3;color:var(--ink)}
-.dot{position:absolute;top:calc(22px + env(safe-area-inset-top));right:20px;width:20px;height:20px;border-radius:50%;background:var(--ink);border:0;padding:0;z-index:3}
+.dot{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:52px;height:30px;background:none;border:0;padding:0;z-index:3}.dot svg{width:100%;height:100%;display:block}.dot circle{stroke:var(--ink);stroke-width:2}
 .bottom{z-index:3;position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-around;padding:0 14px}
 .ico{background:none;border:0;padding:8px;cursor:pointer;line-height:0}
 .ico svg{width:46px;height:46px;stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -107,7 +107,7 @@ button.logo{background:none;border:0;padding:0;text-align:left}
 
 <section id="draw" class="screen">
   <button class="logo storybtn" aria-label="story">miracle.</button>
-  <button class="lang" aria-label="language">EN</button><button class="dot" id="theme" aria-label="theme"></button>
+  <button class="lang" aria-label="language">EN</button><button class="dot" id="theme" aria-label="theme"><svg viewBox="0 0 48 20"><circle cx="9" cy="10" r="7" fill="#154c3c"/><circle cx="24" cy="10" r="7" fill="#2563a8"/><circle cx="39" cy="10" r="7" fill="#fff"/></svg></button>
   <div class="bottom">
     <button class="ico" id="undo" aria-label="undo"><svg viewBox="0 0 48 48"><path d="M36 34C42 22 31 11 18 15C15 16 13 18 11 21"/><path d="M10 11L11 22L22 20"/></svg></button>
     <button class="oval" id="miracle">miracle</button>
@@ -159,10 +159,9 @@ const POEMS = [
   "Be your story.\nWhatever you feel today,\nit is welcome here,\nand it is beautiful."
 ];
 const THEMES = [
-  {bg:'#ffffff',ink:'#222222'},
   {bg:'#154c3c',ink:'#e8f5ec'},
-  {bg:'#7ec8ff',ink:'#12304a'},
-  {bg:'#c8f5e0',ink:'#a02c2c'}
+  {bg:'#2563a8',ink:'#f0f6ff'},
+  {bg:'#ffffff',ink:'#222222'}
 ];
 const INKS = ['#3b4a6b','#b5384f','#f4f1e4','#5a3d1e','#1d4e89','#4a3320','#5b4a8a','#2f6b55','#c4543a','#f4f1e4','#7a3fa0','#a8456a','#17667a','#2d4f9e','#9a4a1c'];
 const $ = id => document.getElementById(id);
