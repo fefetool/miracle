@@ -701,11 +701,11 @@ async function doShare(){
   await saveImg();return false;
 }
 $('imgv').querySelector('.x').onclick=()=>{$('imgv').hidden=true};
-const shareText=()=>lastPoem;
+const shareText=()=>lastPoem+'\n'+pageUrl();
 const linkText=()=>lastPoem+'\n'+pageUrl();
 const lineCard=()=>{location.href='https://line.me/R/msg/text/?'+encodeURIComponent(pageUrl())};
 let nxT;function hideNext(){$('b-next').hidden=true;$('b-share').hidden=false}function showNext(){$('b-next').hidden=false;$('b-share').hidden=true;clearTimeout(nxT);nxT=setTimeout(hideNext,25000)}
-$('b-share').onclick=async()=>{const ok=await doShare();if(ok)showNext()};
+$('b-share').onclick=async()=>{await doShare()};
 $('b-next').onclick=()=>{hideNext();lineCard()};
 $('again').onclick=()=>{strokes=[];window._img=null;window._poems=null;window._redraw=false;window._design={};lastPoem='';$('result').hidden=true;$('draw').hidden=false;pad.style.display='block';applyTheme();fit()};
 
